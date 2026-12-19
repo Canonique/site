@@ -5,4 +5,4 @@ cqn-pnd-bssl b64c2b3266a3e2eed2e4acc86649525d73b308d4
 cqn-pnc-bssl b9393f8aa02d76bb69c736f8f5c8743d175d91ea
 cqn-pndnc-bssl 5f907c6167e527aa582652c2d492655e10c698ad
 patent-grants 6b49dd9ee0b6609a739ed669d422fe590bb27422
-cqn-stt-1-license 1342a79a48bfebe7316ab39362a3d9035ff7b608
+cqn-stt-1-license 33f598baeff236f888c8feb7d2b1b1f2b026ab1d
