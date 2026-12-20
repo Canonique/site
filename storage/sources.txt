@@ -6,5 +6,9 @@ ef-nc-carbon 04bd1c91bbc4d23a9943e4d2a453d762f58e465f
 ef-ndnc-carbon 0f98fed3544c943e512242692f27c6f16d031e81
 ef-nitrogen 144efff4e2d7bc624a5e8dde6e3e0abe15954cc4
 ef-nc-nitrogen 685ca21791354eb9e5a8d954c95c74caf7c120bd
+ef-silicon 75612cbd7b5e0d711ae14cb816e66010f6bd892d
+ef-nd-silicon 162a8397dd402371397739e35208b82ad582bd70
+ef-nc-silicon b370e79cfa10922d44d000ef61a6a6969c5beb52
+ef-ndnc-silicon f2a820f6e7af96687b97b81bea42ceb765a39b4e
 patent-grants 6b49dd9ee0b6609a739ed669d422fe590bb27422
 cqn-stt-1-license 33f598baeff236f888c8feb7d2b1b1f2b026ab1d
