@@ -12,6 +12,7 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 
 python3 -I "$HERE/build.py" "$HERE/dist"
 rsync -a --delete "$HERE/dist/" "$SERVER:/srv/canonique-storage.next/" </dev/null
+scp -q "$HERE/nginx/00-canonique-storage-limits.conf" "$SERVER:/etc/nginx/conf.d/00-canonique-storage-limits.conf" </dev/null
 scp -q "$HERE/nginx/storage.canonique.co.conf" "$SERVER:/etc/nginx/conf.d/storage.canonique.co.conf" </dev/null
 ssh "$SERVER" 'set -e
   chown -R root:root /srv/canonique-storage.next
