@@ -5,6 +5,7 @@ The web sites of Canonique (canonique.co and its hosts), one directory per host.
 | Host | Directory | What it is |
 | --- | --- | --- |
 | `storage.canonique.co` | [storage/](storage/) | Canonique's published files: license texts today |
+| `schemas.canonique.co` | [schemas/](schemas/) | Canonique's JSON Schemas served at the root (such as `/coding-standards-index.json`) |
 
 ## storage.canonique.co
 
