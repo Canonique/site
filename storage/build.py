@@ -17,7 +17,7 @@ import tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "dist"
-PATENT_GRANT = "AdditionRef-Canonique-Patent-Grant-1.0.txt"
+PATENT_GRANTS = ("1.0", "1.1")
 
 
 def checkout(repo, commit, into):
@@ -49,11 +49,13 @@ def main():
                 shutil.copytree(src / "license", OUT / "licenses/cqn-stt-1")
                 continue
             if repo == "patent-grants":
-                dest = OUT / "licenses/canonique-patent-grant/1.0"
-                dest.mkdir(parents=True)
-                shutil.copy2(src / PATENT_GRANT, dest / PATENT_GRANT)
-                digest = hashlib.sha256((dest / PATENT_GRANT).read_bytes()).hexdigest()
-                (dest / "SHA256SUMS").write_text(f"{digest}  {PATENT_GRANT}\n")
+                for version in PATENT_GRANTS:
+                    name = f"AdditionRef-Canonique-Patent-Grant-{version}.txt"
+                    dest = OUT / "licenses/canonique-patent-grant" / version
+                    dest.mkdir(parents=True)
+                    shutil.copy2(src / name, dest / name)
+                    digest = hashlib.sha256((dest / name).read_bytes()).hexdigest()
+                    (dest / "SHA256SUMS").write_text(f"{digest}  {name}\n")
                 continue
             for version_dir in sorted(p for p in src.iterdir() if p.is_dir() and p.name[0].isdigit()):
                 for sub in [version_dir, *sorted(p for p in version_dir.iterdir() if p.is_dir())]:

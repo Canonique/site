@@ -10,7 +10,7 @@ ef-silicon 8a1a2534519cdd99f6f1833ab9f577848b52c085
 ef-nd-silicon a45af11b6e2e3553fdb72e2a5a5e94c836b6cf8c
 ef-nc-silicon 02f173740adf37d428e85815914e88c6819c5512
 ef-ndnc-silicon 8d7b1aa7cac111dbc77bc585ea9737e6219712d7
-patent-grants 6b49dd9ee0b6609a739ed669d422fe590bb27422
+patent-grants 245ff91964310022d3be4acdfe5e0546ab14754f
 cqn-stt-1-license 33f598baeff236f888c8feb7d2b1b1f2b026ab1d
 ef-na-helium c4b18be3fd8a08618ee66683e5e099b6f5ac2222
 ef-na-carbon 1a2f9daddd34d3397cf8313d9db4b911d2b1b9c9
