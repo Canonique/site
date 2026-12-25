@@ -6,6 +6,7 @@ The web sites of Canonique (canonique.co and its hosts), one directory per host.
 | --- | --- | --- |
 | `storage.canonique.co` | [storage/](storage/) | Canonique's published files: license texts today |
 | `schemas.canonique.co` | [schemas/](schemas/) | Canonique's JSON Schemas served at the root (such as `/coding-standards-index.json`) |
+| `rustregistry.canonique.co` | [rustregistry/](rustregistry/) | Canonique's Cargo registry: a sparse index and the crates |
 
 ## storage.canonique.co
 
@@ -29,6 +30,67 @@ answers ACME challenges and a `308` to HTTPS, nothing else), and any other path 
 `ef-nc-carbon`, `ef-ndnc-carbon`.
 
 To publish a new file, add or move its repository's commit in `storage/sources.txt`, then run `storage/deploy.sh`.
+
+## rustregistry.canonique.co
+
+Canonique's Cargo registry is a tree of files in `/srv/rustregistry` that nginx serves as it is. There is no web API:
+no `cargo publish`, no `cargo login`. Any other path, `/` included, is `404`.
+
+| Path | What it is |
+| --- | --- |
+| `/index/` | the [sparse index](https://doc.rust-lang.org/cargo/reference/registry-index.html); `config.json` has `dl` only. Clients and Cloudflare revalidate it at every use |
+| `/crates/<name>/<name>-<version>.crate` | the crates, cached for ever: a published version never changes |
+
+To depend on a crate of the registry, add it to `.cargo/config.toml` and name it in the dependency:
+
+```toml
+[registries.canonique]
+index = "sparse+https://rustregistry.canonique.co/index/"
+```
+
+```toml
+[dependencies]
+fyamloxide = { version = "0.1", registry = "canonique" }
+```
+
+### Publishing
+
+Publishing takes SSH access to the server. The crate's `Cargo.toml` needs `publish = ["canonique"]`, and each of its
+dependencies on this registry has to be published first. Package it, look at what would change, then send it:
+
+```sh
+cargo package -p fyamloxide-sys   # writes target/package/<name>-<version>.crate
+python3 rustregistry/registry.py publish "target/package/fyamloxide-sys-<version>.crate" --dry-run
+python3 rustregistry/registry.py publish "target/package/fyamloxide-sys-<version>.crate"
+```
+
+`cargo package` of a crate that depends on another of the same workspace works once that one is published, so
+publish `-sys` crates before the crates above them.
+
+| Command | What it does |
+| --- | --- |
+| `registry.py publish FILE.crate` | checks the crate and adds it: the file first, then the index line |
+| `registry.py yank NAME VERSION` | keeps new builds from choosing a version; existing `Cargo.lock` files still work |
+| `registry.py unyank NAME VERSION` | takes a yank back |
+| `registry.py check` | checks the whole tree: index lines, checksums, files without a line and lines without a file, modes |
+| `registry.py init` | creates an empty registry, or writes its `config.json` again |
+
+`--dry-run` shows what `publish`, `yank`, `unyank` and `init` would change. `--host` (default: `$SERVER`, else the web
+server) picks the server and `--dir` works on a local folder. The tool sends itself and the crate over the standard
+input of `ssh`, so nothing is installed on the server; it needs Python 3.12 or later on both sides. The exit status is
+`0` when done, `1` when refused (the registry is unchanged, or `check` found problems) and `3` when the server gave no
+answer: the change is then complete or not made, and `check` or `--dry-run` shows which.
+
+There is no command that deletes. A crate that must go is yanked; removing its file and line by hand breaks every
+lock file that names it.
+
+### Server
+
+`rustregistry/deploy.sh` creates `/srv/rustregistry` (SELinux type `httpd_sys_content_t`), installs
+`rustregistry/nginx/rustregistry.canonique.co.conf` and reloads nginx. It needs the certificate of `canonique.co` to
+name the host, and the per-client limits that `storage/deploy.sh` installs.
+
+Tests, which use temporary folders only: `python3 -B -m unittest discover -s rustregistry`.
 
 ## License
 
