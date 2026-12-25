@@ -43,11 +43,6 @@ def main():
             repo, commit = line.split()
             src = pathlib.Path(tmp) / repo
             checkout(repo, commit, src)
-            if repo == "cqn-stt-1-license":
-                # One license, one language, no version directory: /licenses/cqn-stt-1/LICENSE.txt and its siblings.
-                verify_sums(src / "license")
-                shutil.copytree(src / "license", OUT / "licenses/cqn-stt-1")
-                continue
             if repo == "patent-grants":
                 for version in PATENT_GRANTS:
                     name = f"AdditionRef-Canonique-Patent-Grant-{version}.txt"

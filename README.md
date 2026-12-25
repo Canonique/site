@@ -24,7 +24,6 @@ answers ACME challenges and a `308` to HTTPS, nothing else), and any other path 
 | `/licenses/<license>/1.0/LICENSE-1.0.{txt,md,rst,texi,tex,odt}`, `SHA256SUMS` | `Canonique/<license>` (en-US, canonical) |
 | `/licenses/<license>/1.0/fr-fr/…` | the same repository (fr-FR, official translation) |
 | `/licenses/canonique-patent-grant/<version>/AdditionRef-Canonique-Patent-Grant-<version>.txt` (1.0, 1.1), `SHA256SUMS` | `Canonique/patent-grants` |
-| `/licenses/cqn-stt-1/LICENSE.{txt,md,rst,texi,tex,odt}`, `AVIS-DE-PUBLICATION.md`, `SHA256SUMS` | `Canonique/cqn-stt-1-license` (fr-FR only) |
 
 `<license>` is one of the Elemental Formation Licenses: `ef-hydrogen`, `ef-helium`, `ef-carbon`, `ef-nd-carbon`,
 `ef-nc-carbon`, `ef-ndnc-carbon`.
