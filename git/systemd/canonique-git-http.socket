@@ -1,0 +1,16 @@
+# /etc/systemd/system/canonique-git-http.socket
+# SPDX-FileCopyrightText: 2026 Canonique <contact@canonique.co>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+[Unit]
+Description=Socket of git-http-backend for git.canonique.co
+
+[Socket]
+ListenStream=/run/canonique-git/http.sock
+# Only nginx reaches it.
+SocketUser=canonique-git-http
+SocketGroup=nginx
+SocketMode=0660
+
+[Install]
+WantedBy=sockets.target

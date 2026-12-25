@@ -1,0 +1,14 @@
+# /etc/systemd/system/canonique-git-mirror.timer
+# SPDX-FileCopyrightText: 2026 Canonique <contact@canonique.co>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+[Unit]
+Description=Copy the public repositories of Canonique every ten minutes
+
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=10min
+RandomizedDelaySec=30s
+
+[Install]
+WantedBy=timers.target
