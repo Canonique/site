@@ -1,0 +1,46 @@
+# /etc/systemd/system/canonique-git-mirror.service
+# SPDX-FileCopyrightText: 2026 Canonique <contact@canonique.co>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+[Unit]
+Description=Copy the public repositories of Canonique from GitHub
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=canonique-git
+Group=canonique-git
+ExecStart=/usr/local/libexec/canonique-git/mirror.py
+Environment=HOME=/nonexistent GIT_TERMINAL_PROMPT=0
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=30min
+UMask=0022
+
+# It reads public repositories over HTTPS and writes only the copies.
+ReadWritePaths=/srv/canonique-git
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+ProcSubset=pid
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+CapabilityBoundingSet=
+AmbientCapabilities=

@@ -7,6 +7,7 @@ The web sites of Canonique (canonique.co and its hosts), one directory per host.
 | `storage.canonique.co` | [storage/](storage/) | Canonique's published files: license texts today |
 | `schemas.canonique.co` | [schemas/](schemas/) | Canonique's JSON Schemas served at the root (such as `/coding-standards-index.json`) |
 | `rustregistry.canonique.co` | [rustregistry/](rustregistry/) | Canonique's Cargo registry: a sparse index and the crates |
+| `git.canonique.co` | [git/](git/) | Read-only copies of the public repositories, for cloning when GitHub is not there |
 
 ## storage.canonique.co
 
@@ -91,6 +92,22 @@ lock file that names it.
 name the host, and the per-client limits that `storage/deploy.sh` installs.
 
 Tests, which use temporary folders only: `python3 -B -m unittest discover -s rustregistry`.
+
+## git.canonique.co
+
+GitHub is where development happens. This host keeps a copy of every public repository of Canonique:
+
+```sh
+git clone https://git.canonique.co/tazel
+```
+
+There are no web pages, and nothing can be pushed. `git/mirror.py` runs every ten minutes: it copies branches and tags of
+what was pushed to, and everything once a day. It deletes no copy. A repository that is no longer public on GitHub is not
+served any more, but its copy stays on the server, and so do commits that a removed or rewritten branch had
+(`refs/kept/`, which clients do not see). To delete a copy, remove its directory in `/srv/canonique-git`.
+
+`git/deploy.sh` runs the tests and installs all of it. The host is not behind Cloudflare's proxy: large clones do not
+get through it.
 
 ## License
 

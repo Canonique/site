@@ -1,0 +1,44 @@
+# /etc/systemd/system/canonique-git-http.service
+# SPDX-FileCopyrightText: 2026 Canonique <contact@canonique.co>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# git-http-backend reads the copies and writes nothing; it reaches no network and keeps no rights of its own. fcgiwrap
+# runs in httpd_t, so nginx may connect to it, and git-http-backend moves into git_script_t, which the module in
+# ../selinux allows under NoNewPrivileges.
+
+[Unit]
+Description=git-http-backend for git.canonique.co
+Requires=canonique-git-http.socket
+After=nss-user-lookup.target
+
+[Service]
+User=canonique-git-http
+Group=canonique-git-http
+# Four workers, so that a long clone does not hold up the others.
+ExecStart=/usr/sbin/fcgiwrap -c 4
+UMask=0077
+PrivateNetwork=yes
+RestrictAddressFamilies=AF_UNIX
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+ProcSubset=pid
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+CapabilityBoundingSet=
+AmbientCapabilities=

@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 Canonique <contact@canonique.co>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# canonique-git-http.service runs fcgiwrap in httpd_t under NoNewPrivileges, which systemd sets for its sandboxing. This
+# lets git-http-backend move from there into git_script_t, the narrower domain the policy gives it, and nothing else.
+# deploy.sh builds and loads it.
+module canonique_githttp 1.0;
+
+require {
+    type httpd_t;
+    type git_script_t;
+    class process2 nnp_transition;
+}
+
+allow httpd_t git_script_t:process2 nnp_transition;
