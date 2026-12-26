@@ -45,12 +45,18 @@ def main():
             checkout(repo, commit, src)
             if repo == "patent-grants":
                 for version in PATENT_GRANTS:
-                    name = f"AdditionRef-Canonique-Patent-Grant-{version}.txt"
                     dest = OUT / "licenses/canonique-patent-grant" / version
                     dest.mkdir(parents=True)
-                    shutil.copy2(src / name, dest / name)
-                    digest = hashlib.sha256((dest / name).read_bytes()).hexdigest()
-                    (dest / "SHA256SUMS").write_text(f"{digest}  {name}\n")
+                    sums = []
+                    for suffix in ("", "_License-PL"):
+                        name = f"AdditionRef-Canonique-Patent-Grant-{version}{suffix}.txt"
+                        candidate = src / name
+                        if not candidate.exists():
+                            continue
+                        shutil.copy2(candidate, dest / name)
+                        digest = hashlib.sha256((dest / name).read_bytes()).hexdigest()
+                        sums.append(f"{digest}  {name}")
+                    (dest / "SHA256SUMS").write_text("\n".join(sums) + "\n")
                 continue
             for version_dir in sorted(p for p in src.iterdir() if p.is_dir() and p.name[0].isdigit()):
                 for sub in [version_dir, *sorted(p for p in version_dir.iterdir() if p.is_dir())]:
