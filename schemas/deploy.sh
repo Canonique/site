@@ -10,7 +10,9 @@ SERVER="${SERVER:-root@91.151.88.130}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 
 for f in "$HERE"/files/*.json; do
-  python3 -m json.tool "$f" >/dev/null
+  # Each schema says its own address and its license.
+  test "$(jq -r '."$id"' "$f")" = "https://schemas.canonique.co/$(basename "$f")"
+  test "$(jq -r '."$comment"' "$f")" = "SPDX-License-Identifier: 0BSD"
 done
 
 rsync -a --delete "$HERE/files/" "$SERVER:/srv/canonique-schemas.next/" </dev/null

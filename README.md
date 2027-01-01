@@ -6,6 +6,7 @@ The web sites of Canonique (canonique.co and its hosts), one directory per host.
 | --- | --- | --- |
 | `storage.canonique.co` | [storage/](storage/) | Canonique's published files: license texts today |
 | `schemas.canonique.co` | [schemas/](schemas/) | Canonique's JSON Schemas served at the root (such as `/coding-standards-index.json`) |
+| `schemas.tazel.net` | [schemas-tazel/](schemas-tazel/) | The JSON Schemas of Tazel, taken from `schemas/` of `Canonique/tazel` |
 | `rustregistry.canonique.co` | [rustregistry/](rustregistry/) | Canonique's Cargo registry: a sparse index and the crates |
 | `git.canonique.co` | [git/](git/) | Read-only copies of the public repositories, for cloning when GitHub is not there |
 
@@ -112,4 +113,5 @@ get through it.
 ## License
 
 AGPL-3.0-or-later (see [LICENSE.txt](LICENSE.txt)); Canonique's own code is also covered by the Canonique Patent
-Grant 1.0, see [PATENTS.md](PATENTS.md). The published license texts keep their own license, CC BY-ND 4.0.
+Grant 1.0, see [PATENTS.md](PATENTS.md). The JSON Schemas are licensed under
+[0BSD](LICENSES/0BSD.txt), and the published license texts keep their own license, CC BY-ND 4.0.

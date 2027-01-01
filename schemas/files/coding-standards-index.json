@@ -1,6 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.canonique.co/coding-standards-index.json",
+  "$comment": "SPDX-License-Identifier: 0BSD",
   "title": "Canonique Coding Standards index",
   "description": "The index.json of a standards folder in Canonique Coding Standards (https://github.com/Canonique/coding-standards): the language versions it covers and every document with its chapter and the versions it applies to.",
   "type": "object",
