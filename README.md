@@ -6,7 +6,6 @@ The web sites of Canonique (canonique.co and its hosts), one directory per host.
 | --- | --- | --- |
 | `storage.canonique.co` | [storage/](storage/) | Canonique's published files: license texts today |
 | `schemas.canonique.co` | [schemas/](schemas/) | Canonique's JSON Schemas served at the root (such as `/coding-standards-index.json`) |
-| `schemas.tazel.net` | [schemas-tazel/](schemas-tazel/) | The JSON Schemas of Tazel, taken from `schemas/` of `Canonique/tazel` |
 | `rustregistry.canonique.co` | [rustregistry/](rustregistry/) | Canonique's Cargo registry: a sparse index and the crates |
 | `git.canonique.co` | [git/](git/) | Read-only copies of the public repositories, for cloning when GitHub is not there |
 
