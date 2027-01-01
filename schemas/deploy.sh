@@ -9,9 +9,12 @@ set -euo pipefail
 SERVER="${SERVER:-root@91.151.88.130}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 
-for f in "$HERE"/files/*.json; do
+schemas="$(cd "$HERE/files" && find . -name '*.json' | sort)"
+test -n "$schemas"
+for name in $schemas; do
   # Each schema says its own address and its license.
-  test "$(jq -r '."$id"' "$f")" = "https://schemas.canonique.co/$(basename "$f")"
+  f="$HERE/files/$name"
+  test "$(jq -r '."$id"' "$f")" = "https://schemas.canonique.co/${name#./}"
   test "$(jq -r '."$comment"' "$f")" = "SPDX-License-Identifier: 0BSD"
 done
 
@@ -27,4 +30,4 @@ ssh "$SERVER" 'set -e
   restorecon -R /srv/canonique-schemas
   restorecon /etc/nginx/conf.d/schemas.canonique.co.conf
   nginx -t && systemctl reload nginx' </dev/null
-echo "published $(find "$HERE/files" -maxdepth 1 -name '*.json' | wc -l) schemas"
+echo "published $(wc -l <<<"$schemas") schemas"
